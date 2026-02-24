@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark theme by default for geospatial dashboard */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 93%;
+
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 93%;
+
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 93%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 14%;
+    --secondary-foreground: 210 40% 93%;
+
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 217 33% 18%;
+    --accent-foreground: 210 40% 93%;
+
+    --destructive: 0 63% 55%;
+    --destructive-foreground: 210 40% 93%;
+
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.5rem;
+
+    /* Layer-specific tokens */
+    --drought: 0 85% 55%;
+    --flood: 210 90% 55%;
+    --vegetation: 142 71% 45%;
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 93%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 217 33% 14%;
+    --sidebar-accent-foreground: 210 40% 93%;
+    --sidebar-border: 217 33% 18%;
+    --sidebar-ring: 199 89% 48%;
+
+    /* Chart tokens */
+    --chart-1: 199 89% 48%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 0 85% 55%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 270 67% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Mapbox overrides for dark theme */
+.mapboxgl-popup-content {
+  background: hsl(222 47% 9%) !important;
+  color: hsl(210 40% 93%) !important;
+  border: 1px solid hsl(217 33% 18%) !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5) !important;
+}
+
+.mapboxgl-popup-tip {
+  border-top-color: hsl(222 47% 9%) !important;
+}
+
+.mapboxgl-ctrl-group {
+  background: hsl(222 47% 9%) !important;
+  border: 1px solid hsl(217 33% 18%) !important;
+}
+
+.mapboxgl-ctrl-group button {
+  filter: invert(1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(222 47% 6%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(217 33% 25%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(217 33% 35%);
+}
